@@ -45,7 +45,7 @@ const App = {
   // ==========================================
 
   bindNavigation() {
-    document.querySelectorAll(".nav-item").forEach(button => {
+    document.querySelectorAll(".nav-item[data-page]").forEach(button => {
       button.addEventListener("click", () => {
         this.navigate(button.dataset.page);
       });
