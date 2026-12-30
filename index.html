@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#090711">
+  <meta name="description" content="DS Prompt AI — Personal Edition">
+  <title>DS Prompt AI — Personal Edition</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Montserrat:ital,wght@1,800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css?v=41">
+</head>
+
+<body>
+
+  <!-- ÍCONES (usados com <use href="#i-nome">) -->
+  <svg xmlns="http://www.w3.org/2000/svg" hidden>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-compose" viewBox="0 0 24 24"><path d="M11 5H7a3 3 0 0 0-3 3v9a3 3 0 0 0 3 3h9a3 3 0 0 0 3-3v-4"/><path d="M17.3 3.9a2 2 0 0 1 2.8 2.8L12.4 14.4l-3.6.8.8-3.6z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M12 4a8 8 0 0 0-7 11.9L4 20l4.1-1A8 8 0 1 0 12 4z"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M11 4l1.8 5.2L18 11l-5.2 1.8L11 18l-1.8-5.2L4 11l5.2-1.8z"/><path d="M18.5 16v4M16.5 18h4"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.7 4 5.5V18c3-.8 6-.5 8 1 2-1.5 5-1.8 8-1V5.5c-3-.8-6-.5-8 1zM12 6.5V19"/></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5M15.5 6.2a3 3 0 0 1 0 5.6M17 14.8c1.900.6 3.100 2 3.500 4.200"/></symbol>
+    <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 5 12 2.5-6h4"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M7 14.5l5-5 5 5"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 9V6.500A2.500 2.500 0 0 0 12.500 4h-6A2.500 2.500 0 0 0 4 6.500v6A2.500 2.500 0 0 0 6.500 15H9"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol>
+    <symbol id="i-retry" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.100-5M17.500 3.500V7H14"/></symbol>
+  </svg>
+
+  <div class="app">
+
+    <aside class="sidebar" id="sidebar" aria-label="Menu">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true"></div>
+        <div>
+          <h2>DS Prompt AI</h2>
+          <span>Personal Edition</span>
+        </div>
+        <button type="button" class="icon-button sidebar-close" id="sidebarClose" aria-label="Fechar menu">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+
+      <button type="button" class="new-chat" id="newChat">
+        <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>
+        Nova conversa
+      </button>
+
+      <nav class="navigation" aria-label="Área de trabalho">
+        <button class="nav-item active" data-page="chat">
+          <svg class="icon" aria-hidden="true"><use href="#i-chat"></use></svg><span>AI Chat</span>
+        </button>
+      </nav>
+
+      <div class="nav-label">Conversas</div>
+      <div class="chat-list" id="chatList"></div>
+
+      <button type="button" class="nav-item settings-button" id="openSettings">
+        <svg class="icon" aria-hidden="true"><use href="#i-gear"></use></svg><span>Configurações</span>
+      </button>
+
+      <div class="sidebar-bottom">
+        <div class="status-indicator"></div>
+        <div>
+          <strong>Personal Edition</strong>
+          <span>Ambiente privado</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="backdrop" id="backdrop"></div>
+
+    <main class="main">
+
+      <header class="topbar">
+        <button type="button" class="icon-button mobile-menu" id="menuToggle" aria-label="Abrir menu" aria-controls="sidebar" aria-expanded="false">
+          <svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg>
+        </button>
+
+        <div class="topbar-title">
+          <span>DS Prompt AI</span>
+          <strong id="pageName">AI Chat</strong>
+        </div>
+
+        <button type="button" class="icon-button topbar-new" id="topNewChat" aria-label="Nova conversa">
+          <svg class="icon" aria-hidden="true"><use href="#i-compose"></use></svg>
+        </button>
+      </header>
+
+      <section class="workspace">
+
+        <!-- CHAT PRINCIPAL -->
+        <section class="page active chat-page" id="page-chat">
+
+          <div class="site-banner" aria-label="DS Prompt AI — Pense. Crie. Evolua.">
+            <img
+              src="/DS-Prompt-AI-Personal-Edition/assets/banner/DS-Prompt-AI-Banner.png?v=2"
+              alt="DS Prompt AI — Pense. Crie. Evolua. com o DS-Mascote"
+              fetchpriority="high"
+            >
+          </div>
+
+          <!-- preenchido pelo app.js -->
+          <div class="chat-messages" id="chatMessages"></div>
+
+          <!-- COMPOSITOR -->
+          <div class="composer-area">
+
+            <button type="button" class="jump-bottom" id="jumpBottom" aria-label="Ir para o fim da conversa" hidden>
+              <svg class="icon" aria-hidden="true"><use href="#i-down"></use></svg>
+            </button>
+
+            <div class="composer" id="composer">
+
+              <label class="sr-only" for="userInput">Sua mensagem</label>
+              <textarea
+                id="userInput"
+                placeholder="Descreva sua ideia..."
+                rows="1"
+              ></textarea>
+
+              <div class="composer-toolbar">
+                <button
+                  type="button"
+                  class="mode-toggle"
+                  id="modeToggle"
+                  aria-expanded="false"
+                  aria-controls="modePanel"
+                >
+                  <span class="mode-toggle-icon" aria-hidden="true"></span>
+                  <span id="selectedModeName">Rápido</span>
+                  <svg class="icon mode-chevron" aria-hidden="true"><use href="#i-chevron"></use></svg>
+                </button>
+
+                <button type="button" class="voice-open" id="voiceOpen" aria-label="Modo de voz">
+                  <svg class="icon" aria-hidden="true"><use href="#i-mic"></use></svg>
+                </button>
+                <button
+                  type="button"
+                  id="sendButton"
+                  class="send-button"
+                  aria-label="Enviar"
+                  disabled
+                >
+                  <svg class="icon" aria-hidden="true"><use href="#i-send"></use></svg>
+                </button>
+              </div>
+
+              <!-- PAINEL DOS MODOS (abre acima da caixa de texto) -->
+              <div class="mode-panel" id="modePanel" hidden>
+
+                <div class="mode-panel-heading">
+                  <strong>Como a IA vai pensar?</strong>
+
+                  <button
+                    type="button"
+                    class="icon-button"
+                    id="closeModePanel"
+                    aria-label="Fechar seleção de modos"
+                  >
+                    <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+                  </button>
+                </div>
+
+                <div class="mode-options">
+
+                  <button type="button" class="mode active" data-mode="quick">
+                    <img src="assets/mascote/criando.png" alt="">
+                    <span class="mode-info">
+                      <strong>Rápido</strong>
+                      <small>Agilidade e objetividade.</small>
+                    </span>
+                    <svg class="icon mode-check" aria-hidden="true"><use href="#i-check"></use></svg>
+                  </button>
+
+                  <button type="button" class="mode" data-mode="expert">
+                    <img src="assets/mascote/analisando.png" alt="">
+                    <span class="mode-info">
+                      <strong>Expert</strong>
+                      <small>Precisão e análise profissional.</small>
+                    </span>
+                    <svg class="icon mode-check" aria-hidden="true"><use href="#i-check"></use></svg>
+                  </button>
+
+                  <button type="button" class="mode" data-mode="deep">
+                    <img src="assets/mascote/pensativo.png" alt="">
+                    <span class="mode-info">
+                      <strong>Deep Thinking</strong>
+                      <small>Investigação e estratégia profunda.</small>
+                    </span>
+                    <svg class="icon mode-check" aria-hidden="true"><use href="#i-check"></use></svg>
+                  </button>
+
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+        </section>
+
+      </section>
+    </main>
+  </div>
+
+  <dialog class="sheet" id="settingsDialog" aria-labelledby="settingsTitle">
+    <form method="dialog">
+      <h2 id="settingsTitle">Configurações</h2>
+      <div class="setting">
+        <span><strong>Aparência</strong><small>Cor do site</small></span>
+        <span class="theme-picker" role="group" aria-label="Cor do site">
+          <button type="button" data-theme="roxo">Roxo</button>
+          <button type="button" data-theme="branco">Branco</button>
+        </span>
+      </div>
+      <label class="setting">
+        <span><strong>Texto maior</strong><small>Respostas, prompt e campo de escrita</small></span>
+        <input type="checkbox" role="switch" id="setBigText">
+      </label>
+      <button type="button" class="ghost-button setting-action" id="settingsLogout">Sair da conta</button>
+      <button type="button" class="ghost-button setting-action danger" id="settingsClear">Apagar todas as conversas</button>
+      <div class="sheet-actions">
+        <button type="submit" class="primary-button">Pronto</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="voice" id="voiceScreen" data-state="idle" aria-labelledby="voiceTitle">
+    <button type="button" class="voice-close" id="voiceClose" aria-label="Fechar modo de voz">
+      <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+    </button>
+
+    <div class="voice-stage">
+      <div class="voice-orb" aria-hidden="true"><i></i><i></i><i></i></div>
+      <img class="voice-art" id="voiceArt" src="assets/mascote/pensativo.png" alt="">
+      <div class="voice-holder">
+        <img src="assets/mascote/voz_corpo.png" alt="">
+        <button type="button" class="voice-plaque" id="voicePlaque"><span>Copiar prompt</span></button>
+        <img class="voice-hands" src="assets/mascote/voz_maos.png" alt="">
+      </div>
+    </div>
+
+    <div class="voice-caption" aria-live="polite">
+      <h2 id="voiceTitle"></h2>
+      <p id="voiceText"></p>
+    </div>
+
+    <button type="button" class="voice-mic" id="voiceMic" aria-label="Falar">
+      <svg class="icon" aria-hidden="true"><use href="#i-mic"></use></svg>
+    </button>
+  </dialog>
+
+  <!-- CONFIRMAR NOVA CONVERSA -->
+  <dialog class="sheet" id="confirmDialog" aria-labelledby="confirmTitle">
+    <form method="dialog">
+      <h2 id="confirmTitle">Apagar esta conversa?</h2>
+      <p>Ela será removida deste aparelho.</p>
+      <div class="sheet-actions">
+        <button type="submit" class="ghost-button" value="cancel">Cancelar</button>
+        <button type="submit" class="primary-button" value="ok">Apagar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <dialog class="sheet" id="renameDialog" aria-labelledby="renameTitle">
+    <form method="dialog">
+      <h2 id="renameTitle">Renomear conversa</h2>
+      <input type="text" id="renameInput" maxlength="48" aria-label="Novo nome" required>
+      <div class="sheet-actions">
+        <button type="button" class="ghost-button" id="renameCancel">Cancelar</button>
+        <button type="submit" class="primary-button" value="ok">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- SENHA DE ACESSO -->
+  <dialog class="sheet" id="passwordDialog" aria-labelledby="passwordTitle">
+    <form method="dialog">
+      <img class="sheet-mascot" src="assets/mascote/pensativo.png" alt="">
+      <h2 id="passwordTitle">Digite sua senha</h2>
+      <p>Ela libera a IA nesta sessão.</p>
+      <input type="password" id="passwordInput" autocomplete="current-password" aria-label="Senha privada" required>
+      <div class="sheet-actions">
+        <button type="button" class="ghost-button" id="passwordCancel">Cancelar</button>
+        <button type="submit" class="primary-button" value="ok">Entrar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="memory.js?v=36"></script>
+  <script src="ai.js?v=34"></script>
+  <script src="app.js?v=40"></script>
+  <script src="water-rays.js?v=3"></script>
+  <script src="voice.js?v=1"></script>
+
+</body>
+</html>
