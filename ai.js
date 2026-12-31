@@ -7,12 +7,12 @@ const DSAI = {
   MODE_CONFIG: {
     quick: {
       name: "Rápido",
-      timeoutMs: 120000
+      timeoutMs: 300000
     },
 
     expert: {
       name: "Expert",
-      timeoutMs: 300000
+      timeoutMs: 0
     },
 
     deep: {
@@ -218,6 +218,7 @@ const DSAI = {
           body: JSON.stringify({
             input: message,
             mode: normalizedMode,
+            effort: window.Memory?.getSettings?.()?.effort?.[normalizedMode] || 3,
             history: cleanHistory.slice(-12)
           }),
 

@@ -124,6 +124,35 @@ const App = {
       toggle.classList.remove("is-open");
     };
 
+    // esforço: um nível guardado para cada modo
+    const levels = ["Extra baixo", "Baixo", "Médio", "Alto", "Max"];
+    const hints = {
+      quick: ["Resposta curta, sem raciocínio", "Sem raciocínio", "Com raciocínio", "Cria e revisa", "Analisa, cria e revisa"],
+      expert: ["Cria sem raciocínio", "Cria com raciocínio", "Cria e audita", "Analisa, cria e faz auditoria completa", "Analisa, planeja, cria e faz auditoria completa"],
+      deep: ["Só cria", "Planeja e cria", "Investiga, planeja, cria e audita", "Com auditoria completa", "Com 2 auditorias"]
+    };
+    const effortButtons = [...document.querySelectorAll("[data-effort]")];
+
+    const showEffort = () => {
+      const level = window.Memory?.getSettings?.()?.effort?.[this.mode] || 3;
+
+      effortButtons.forEach(button => {
+        button.setAttribute("aria-pressed", String(Number(button.dataset.effort) === level));
+      });
+      document.getElementById("effortName").textContent = levels[level - 1];
+      document.getElementById("effortHint").textContent = hints[this.mode][level - 1];
+    };
+
+    effortButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        const effort = { ...window.Memory?.getSettings?.()?.effort, [this.mode]: Number(button.dataset.effort) };
+        window.Memory?.saveSettings?.({ effort });
+        showEffort();
+      });
+    });
+
+    showEffort();
+
     toggle.addEventListener("click", () => {
       if (panel.hidden) {
         openPanel();
@@ -152,8 +181,7 @@ const App = {
         }
 
         document.documentElement.dataset.dsMode = mode;
-
-        closePanel();
+        showEffort();
       });
     });
 
@@ -911,11 +939,14 @@ const App = {
 
     const stageMap = {
       quick: {
-        creating: "criando"
+        analyzing: "analisando",
+        creating: "criando",
+        revising: "reformulando"
       },
 
       expert: {
         analyzing: "analisando",
+        creating: "criando",
         revising: "reformulando"
       },
 

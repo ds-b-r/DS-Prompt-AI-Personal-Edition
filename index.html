@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Montserrat:ital,wght@1,800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css?v=41">
+  <link rel="stylesheet" href="style.css?v=42">
 </head>
 
 <body>
@@ -142,6 +142,7 @@
                 >
                   <span class="mode-toggle-icon" aria-hidden="true"></span>
                   <span id="selectedModeName">Rápido</span>
+                  <small class="effort-name" id="effortName">Médio</small>
                   <svg class="icon mode-chevron" aria-hidden="true"><use href="#i-chevron"></use></svg>
                 </button>
 
@@ -204,6 +205,18 @@
                     <svg class="icon mode-check" aria-hidden="true"><use href="#i-check"></use></svg>
                   </button>
 
+                </div>
+
+                <div class="effort">
+                  <strong>Esforço</strong>
+                  <div class="effort-levels" role="group" aria-label="Nível de esforço">
+                    <button type="button" data-effort="1">Extra baixo</button>
+                    <button type="button" data-effort="2">Baixo</button>
+                    <button type="button" data-effort="3">Médio</button>
+                    <button type="button" data-effort="4">Alto</button>
+                    <button type="button" data-effort="5">Max</button>
+                  </div>
+                  <small id="effortHint"></small>
                 </div>
               </div>
 
@@ -304,8 +317,8 @@
   </dialog>
 
   <script src="memory.js?v=36"></script>
-  <script src="ai.js?v=34"></script>
-  <script src="app.js?v=41"></script>
+  <script src="ai.js?v=35"></script>
+  <script src="app.js?v=43"></script>
   <script src="water-rays.js?v=3"></script>
   <script src="voice.js?v=1"></script>
 
