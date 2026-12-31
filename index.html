@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Montserrat:ital,wght@1,800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css?v=42">
+  <link rel="stylesheet" href="style.css?v=44">
 </head>
 
 <body>
@@ -66,6 +66,8 @@
       </nav>
 
       <div class="nav-label">Conversas</div>
+      <input type="search" class="chat-search" id="chatSearch" placeholder="Buscar nas conversas" aria-label="Buscar nas conversas" autocomplete="off">
+      <p class="chat-empty" id="chatEmpty" hidden>Nenhuma conversa encontrada.</p>
       <div class="chat-list" id="chatList"></div>
 
       <button type="button" class="nav-item settings-button" id="openSettings">
@@ -318,8 +320,8 @@
 
   <script src="memory.js?v=36"></script>
   <script src="ai.js?v=35"></script>
-  <script src="app.js?v=43"></script>
-  <script src="water-rays.js?v=3"></script>
+  <script src="app.js?v=44"></script>
+  <script src="water-rays.js?v=4"></script>
   <script src="voice.js?v=1"></script>
 
 </body>

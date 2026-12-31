@@ -24,6 +24,14 @@
       fundo:  [0.035, 0.027, 0.067],
       raio:   [0.450, 0.800, 1.000],
       brilho: [0.800, 0.970, 1.000]
+    },
+    // tema branco: mar claro e raso, com o fundo quase branco para ler bem
+    mar: {
+      topo:   [0.160, 0.590, 0.860],
+      meio:   [0.640, 0.875, 0.965],
+      fundo:  [0.930, 0.975, 0.995],
+      raio:   [0.780, 0.980, 1.000],
+      brilho: [0.920, 1.000, 1.000]
     }
   };
 
@@ -208,15 +216,20 @@
         uniforms[name] = gl.getUniformLocation(program, name);
       });
 
-    const palette = PALETAS[COR] || PALETAS.roxo;
+    paint();
+    gl.uniform1f(uniforms.uPower, FORCA);
+
+    return true;
+  }
+
+  function paint() {
+    const light = document.documentElement.classList.contains("light");
+    const palette = light ? PALETAS.mar : PALETAS[COR] || PALETAS.roxo;
     gl.uniform3fv(uniforms.uTop, palette.topo);
     gl.uniform3fv(uniforms.uMid, palette.meio);
     gl.uniform3fv(uniforms.uDeep, palette.fundo);
     gl.uniform3fv(uniforms.uRay, palette.raio);
     gl.uniform3fv(uniforms.uGlow, palette.brilho);
-    gl.uniform1f(uniforms.uPower, FORCA);
-
-    return true;
   }
 
   function draw() {
@@ -258,8 +271,7 @@
     lastFrame = 0;
 
     // "remover animações" ligado no aparelho: mostra a luz parada
-    // no tema branco a água fica escondida: não gasta bateria
-    if (document.documentElement.classList.contains("light")) return;
+    paint();
 
     if (calm.matches) {
       draw();

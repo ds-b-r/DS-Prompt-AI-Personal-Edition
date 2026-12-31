@@ -26,6 +26,7 @@ const App = {
     this.bindShortcuts();
     this.bindScrollButton();
     this.bindSettings();
+    document.getElementById("chatSearch")?.addEventListener("input", () => this.filterChats());
 
     if (window.Memory) {
       this.messages = Memory.getMessages() || [];
@@ -1045,6 +1046,40 @@ const App = {
     return `<svg class="icon" aria-hidden="true"><use href="#i-${name}"></use></svg>`;
   },
 
+  greeting() {
+    const hour = new Date().getHours();
+    return hour >= 5 && hour < 12 ? "Bom dia" : hour >= 12 && hour < 18 ? "Boa tarde" : "Boa noite";
+  },
+
+  // busca nas conversas salvas, sem ligar para acentos
+  filterChats() {
+    const plain = text => String(text).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    const term = plain(document.getElementById("chatSearch")?.value || "").trim();
+    const list = document.getElementById("chatList");
+
+    if (!list) return;
+
+    const texts = new Map(Memory.getChats().map(chat => [
+      chat.id,
+      plain([chat.title, ...chat.messages.map(item => `${item.content} ${item.prompt || ""}`)].join(" "))
+    ]));
+    let found = 0;
+
+    list.querySelectorAll(".chat-row").forEach(row => {
+      row.hidden = Boolean(term) && !texts.get(row.dataset.id)?.includes(term);
+      if (!row.hidden) found += 1;
+    });
+
+    // esconde o título de um grupo que ficou vazio
+    list.querySelectorAll(".chat-group").forEach(title => {
+      let next = title.nextElementSibling;
+      while (next?.classList.contains("chat-row") && next.hidden) next = next.nextElementSibling;
+      title.hidden = !next?.classList.contains("chat-row");
+    });
+
+    document.getElementById("chatEmpty").hidden = !term || found > 0;
+  },
+
   renderEmptyState() {
     const shortcuts = [
       { art: "criando", label: "Melhorar um prompt", text: "Melhore este prompt: " },
@@ -1055,6 +1090,7 @@ const App = {
     return `
       <div class="empty-state">
         <div class="empty-intro">
+          <span class="greeting">${this.greeting()}</span>
           <h1>O que vamos criar hoje?</h1>
           <p>Escreva sua ideia ou toque em um atalho.</p>
         </div>
@@ -1289,7 +1325,12 @@ const App = {
     document.querySelectorAll("[data-theme]").forEach(button => {
       button.addEventListener("click", () => {
         window.Memory?.saveSettings?.({ theme: button.dataset.theme });
-        this.applySettings();
+
+        if (document.startViewTransition) {
+          document.startViewTransition(() => this.applySettings());
+        } else {
+          this.applySettings();
+        }
       });
     });
 
@@ -1433,6 +1474,7 @@ const App = {
 
       const row = document.createElement("div");
       row.className = "chat-row";
+      row.dataset.id = chat.id;
       row.classList.toggle("active", chat.id === Memory.getActiveId());
       row.innerHTML = `
         <button type="button" class="chat-open"><strong></strong><small></small></button>
@@ -1447,6 +1489,8 @@ const App = {
       row.querySelector(".chat-delete").addEventListener("click", () => this.deleteChat(chat.id));
       list.appendChild(row);
     });
+
+    this.filterChats();
   },
 
   // ==========================================
