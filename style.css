@@ -1550,3 +1550,9 @@ dialog.voice[open] { display: flex; flex-direction: column; align-items: center;
 :root.light .composer:focus-within { box-shadow: inset 0 0 0 1.5px var(--mode), 0 10px 30px rgba(14,96,150,.18); }
 :root.light .greeting { color: #2f4b66; }
 @media (prefers-reduced-motion: reduce) { ::view-transition-old(root), ::view-transition-new(root) { animation: none; } }
+
+/* mar de reserva do tema branco: fica atrás da água animada e aparece se o aparelho não desenhá-la */
+:root.light .page.chat-page.active, :root.light .page.chat-page.active.ds-water-on { background: linear-gradient(180deg, #2996db 0%, #8fd2f4 34%, #d5f0fc 66%, #f0f9fe 100%); }
+:root.light .page.chat-page::before { content: ""; position: absolute; inset: 0 0 35%; z-index: -1; pointer-events: none; background: repeating-conic-gradient(from 152deg at 62% -20%, transparent 0 2.4deg, rgba(225,252,255,.55) 3.6deg, transparent 5deg 8.5deg); -webkit-mask-image: linear-gradient(#000, transparent); mask-image: linear-gradient(#000, transparent); animation: seaLight 7s ease-in-out infinite alternate; }
+@keyframes seaLight { from { opacity: .45; transform: translateX(-2%); } to { opacity: 1; transform: translateX(2%); } }
+@media (prefers-reduced-motion: reduce) { :root.light .page.chat-page::before { animation: none; } }
